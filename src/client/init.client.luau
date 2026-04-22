@@ -1,0 +1,1 @@
+-- Pickup animation client logic: HamburguerPickup.client.luau
