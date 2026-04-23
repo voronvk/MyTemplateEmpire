@@ -29,6 +29,7 @@ local TUTORIAL_TOTAL_STEPS_ATTRIBUTE = "TutorialTotalSteps"
 local TUTORIAL_BEAM_WIDTH_BIG = 0.45
 local READY_BURGER_COUNT_ATTR = "ReadyBurgerCount"
 local CARRYING_BURGER_COUNT_ATTR = "CarryingBurgerCount"
+local ACTUAL_CARRY_ATTR = "ActualCarry"
 local pickupTutorialBound: { [Player]: boolean } = {}
 local counterBoundByPlayer: { [Player]: boolean } = {}
 local standScaleBase: { [Model]: number } = {}
@@ -214,6 +215,7 @@ end
 
 local function setupPlayerTutorial(player: Player, tycoon: Instance)
 	player:SetAttribute(TUTORIAL_DONE_ATTRIBUTE, false)
+	player:SetAttribute(ACTUAL_CARRY_ATTR, 0)
 	player:SetAttribute(CARRYING_BURGER_COUNT_ATTR, 0)
 	player:SetAttribute(TUTORIAL_STEP_ATTRIBUTE, STEP_FREE_BASICS)
 	player:SetAttribute(TUTORIAL_TOTAL_STEPS_ATTRIBUTE, STEP_DONE_PLACEHOLDER)
@@ -270,19 +272,6 @@ local function setupPlayerTutorial(player: Player, tycoon: Instance)
 
 	-- Important: if player already bought all free buttons before listeners fire.
 	tryAdvanceFromFreeBasics()
-end
-
-local function clearCarriedBurgerVisual(player: Player)
-	player:SetAttribute(CARRYING_BURGER_COUNT_ATTR, 0)
-	local char = player.Character
-	if not char then
-		return
-	end
-	for _, inst in char:GetDescendants() do
-		if inst:IsA("Model") and inst.Name == "ReadyBurger" then
-			inst:Destroy()
-		end
-	end
 end
 
 local function setupPickupAtCookingTable(player: Player, tycoon: Instance)
@@ -342,7 +331,6 @@ local function setupCounterSteps(player: Player, tycoon: Instance)
 		if not isPlayerCharacterPart(player, hit) then
 			return
 		end
-		clearCarriedBurgerVisual(player)
 		setStep(player, STEP_COUNTER_ACTIVE, activePart)
 	end)
 

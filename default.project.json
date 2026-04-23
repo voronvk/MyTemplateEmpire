@@ -11,6 +11,7 @@
 
     "ServerStorage": {
       "FoodTemplates": {
+        "$className": "Folder",
         "BurgerReady": {
           "$className": "Model",
           "Patty": {

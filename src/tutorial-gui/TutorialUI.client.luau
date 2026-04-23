@@ -13,12 +13,12 @@ local TUTORIAL_TOTAL_STEPS_ATTRIBUTE = "TutorialTotalSteps"
 local FILL_TWEEN = TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
 local QUEST_TEXT_BY_STEP: { [number]: string } = {
-	[1] = "Buy all free basics available",
-	[2] = "Pick up a burger at the grill (stand on Active)",
-	[3] = "Place it on the counter",
-	[4] = "Activate counter delivery",
-	[5] = "Buy your first upgrade",
-	[6] = "Great start! Keep expanding your burger empire.",
+	[1] = "Buy the free buttons",
+	[2] = "Take a burger from the grill",
+	[3] = "Put it on the counter",
+	[4] = "Deliver at the counter",
+	[5] = "Buy an upgrade",
+	[6] = "Done! Keep playing.",
 }
 
 local function clamp(value: number, minValue: number, maxValue: number): number

@@ -11,7 +11,7 @@ local busyPlayers: { [Player]: boolean } = {}
 HamburguerPickup.PICKUP_ANIM_ID_R15 = "rbxassetid://133420134871230"
 HamburguerPickup.PICKUP_ANIM_ID_R6 = "rbxassetid://138137737720610"
 
-HamburguerPickup.ARC_DURATION_SEC = 0.82
+HamburguerPickup.ARC_DURATION_SEC = 0.46
 -- Arco cúbico en el plano parrilla–mano (solo cuerda + Y: no rodea el torso).
 HamburguerPickup.ARC_HEIGHT_MIN = 3.1
 HamburguerPickup.ARC_HEIGHT_DIST_SCALE = 0.44

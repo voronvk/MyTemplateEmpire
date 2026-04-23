@@ -10,6 +10,7 @@ local HamburguerPickup = require(Shared:WaitForChild("HamburguerPickup"))
 local REMOTES_NAME = "HamburguerRemotes"
 local PLAY_PICKUP_ANIM = "PlayPickupAnim"
 local CARRYING_BURGER_COUNT_ATTR = "CarryingBurgerCount"
+local ACTUAL_CARRY_ATTR = "ActualCarry"
 
 local player = Players.LocalPlayer
 
@@ -121,6 +122,12 @@ local function main()
 
 	player:GetAttributeChangedSignal(CARRYING_BURGER_COUNT_ATTR):Connect(function()
 		local v = player:GetAttribute(CARRYING_BURGER_COUNT_ATTR)
+		if typeof(v) == "number" and v <= 0 then
+			stopPickupTrack()
+		end
+	end)
+	player:GetAttributeChangedSignal(ACTUAL_CARRY_ATTR):Connect(function()
+		local v = player:GetAttribute(ACTUAL_CARRY_ATTR)
 		if typeof(v) == "number" and v <= 0 then
 			stopPickupTrack()
 		end

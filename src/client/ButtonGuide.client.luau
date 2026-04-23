@@ -84,18 +84,18 @@ end
 
 local function getTutorialQuestText(step: number, isDone: boolean): string
 	if isDone then
-		return "Great start! Keep expanding your burger empire."
+		return "Done! Keep playing."
 	end
 	if step == 1 then
-		return "Buy all free basics available"
+		return "Buy the free buttons"
 	elseif step == 2 then
-		return "Pick up a burger at the grill (stand on Active)"
+		return "Take a burger from the grill"
 	elseif step == 3 then
-		return "Place it on the counter"
+		return "Put it on the counter"
 	elseif step == 4 then
-		return "Activate counter delivery"
+		return "Deliver at the counter"
 	elseif step == 5 then
-		return "Buy your first upgrade"
+		return "Buy an upgrade"
 	else
 		return "Follow the tutorial"
 	end
